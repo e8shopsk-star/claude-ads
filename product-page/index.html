@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Moto Trička & Mikiny | Štýl Pre Skutočných Jazdcov</title>
+  <meta name="description" content="Prémiovej kvality auto moto trička a mikiny. 100% bavlna, exkluzívne dizajny. Doprava zadarmo od 49€. Objedajte dnes a doručíme do 2 dní." />
+  <meta property="og:title" content="Auto Moto Trička & Mikiny — Štýl Pre Skutočných Jazdcov" />
+  <meta property="og:description" content="Prémiovej kvality auto moto oblečenie. Doprava zadarmo od 49€. Doručenie 2 dni." />
+  <meta property="og:type" content="product" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #e31c23;
+      --red-dark: #b71418;
+      --black: #0d0d0d;
+      --gray-900: #1a1a1a;
+      --gray-800: #2a2a2a;
+      --gray-600: #555;
+      --gray-400: #999;
+      --gray-200: #e8e8e8;
+      --gray-100: #f5f5f5;
+      --white: #fff;
+      --gold: #f5a623;
+      --green: #22c55e;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,.12);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: var(--red);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .4px;
+    }
+    .topbar span { opacity: .9; }
+    .topbar strong { font-weight: 800; }
+
+    /* ─── NAV ─── */
+    nav {
+      background: var(--gray-900);
+      border-bottom: 1px solid var(--gray-800);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span { color: var(--red); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-trust { font-size: 12px; color: var(--gray-400); display: flex; gap: 16px; }
+    .nav-trust span::before { content: '✓ '; color: var(--green); font-weight: 700; }
+    .cart-btn {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 90vh;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      align-items: center;
+    }
+    .hero-media { position: relative; }
+    .product-gallery {
+      background: var(--gray-900);
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1.1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0;
+      position: relative;
+    }
+    .product-gallery .mock-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+      font-size: 140px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mock-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(227,28,35,.15) 0%, transparent 60%);
+    }
+    .mock-img .tshirt-svg {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 8px 32px rgba(227,28,35,.3));
+    }
+    .badge-new {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      z-index: 2;
+    }
+    .badge-sale {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+    .thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      background: var(--gray-800);
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: border-color .2s;
+    }
+    .thumb.active, .thumb:hover { border-color: var(--red); }
+
+    /* ─── PRODUCT INFO ─── */
+    .hero-info { padding-left: 56px; }
+    .category-tag {
+      display: inline-block;
+      background: rgba(227,28,35,.15);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+    h1 em { color: var(--red); font-style: normal; }
+
+    .stars {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .stars-icons { color: var(--gold); font-size: 16px; letter-spacing: 1px; }
+    .stars-count { font-size: 14px; font-weight: 600; }
+    .stars-reviews { font-size: 13px; color: var(--gray-400); }
+    .stars-reviews a { color: var(--gray-400); text-decoration: underline; }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+    .price-current {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+    .price-original {
+      font-size: 20px;
+      color: var(--gray-400);
+      text-decoration: line-through;
+    }
+    .price-save {
+      background: rgba(34,197,94,.15);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .price-note { font-size: 13px; color: var(--gray-400); margin-bottom: 24px; }
+
+    /* ─── VARIANT PICKERS ─── */
+    .picker-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--gray-400);
+      margin-bottom: 8px;
+    }
+    .picker-label span { color: var(--white); font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+    .type-picker {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .type-btn {
+      padding: 9px 20px;
+      border-radius: 8px;
+      border: 2px solid var(--gray-700, #333);
+      background: transparent;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .type-btn.active, .type-btn:hover {
+      border-color: var(--red);
+      background: rgba(227,28,35,.1);
+    }
+
+    .design-picker {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .design-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 2px solid var(--gray-800);
+      background: var(--gray-900);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .design-btn.active, .design-btn:hover {
+      border-color: var(--red);
+      background: rgba(227,28,35,.1);
+    }
+
+    .color-picker {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .color-swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: transform .2s, border-color .2s;
+      position: relative;
+    }
+    .color-swatch:hover, .color-swatch.active {
+      transform: scale(1.15);
+      border-color: var(--white);
+    }
+    .color-swatch[title="Čierna"] { background: #0d0d0d; box-shadow: 0 0 0 1px #444; }
+    .color-swatch[title="Biela"] { background: #f5f5f5; box-shadow: 0 0 0 1px #888; }
+    .color-swatch[title="Červená"] { background: #e31c23; }
+    .color-swatch[title="Tmavo šedá"] { background: #3a3a3a; box-shadow: 0 0 0 1px #555; }
+    .color-swatch[title="Modrá"] { background: #1a4fa0; }
+
+    .size-picker {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .size-btn {
+      min-width: 52px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 2px solid var(--gray-800);
+      background: transparent;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all .2s;
+    }
+    .size-btn:hover, .size-btn.active {
+      border-color: var(--red);
+      background: rgba(227,28,35,.1);
+    }
+    .size-btn.out { opacity: .3; pointer-events: none; text-decoration: line-through; }
+
+    /* ─── CTA ─── */
+    .cta-group { display: flex; gap: 12px; margin-bottom: 20px; }
+    .btn-primary {
+      flex: 1;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 17px 28px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      letter-spacing: .3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-primary:active { transform: scale(.98); }
+    .btn-secondary {
+      background: var(--gray-800);
+      color: var(--white);
+      border: 2px solid var(--gray-700, #333);
+      border-radius: var(--radius);
+      padding: 17px 18px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-secondary:hover { background: var(--gray-700, #333); }
+
+    .urgency-bar {
+      background: rgba(245,166,35,.08);
+      border: 1px solid rgba(245,166,35,.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .urgency-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.8); }
+    }
+
+    .trust-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .trust-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-400);
+      background: var(--gray-900);
+      border: 1px solid var(--gray-800);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+    .trust-pill .icon { font-size: 14px; }
+
+    /* ─── SOCIAL PROOF BAR ─── */
+    .social-proof-bar {
+      background: var(--gray-900);
+      border-top: 1px solid var(--gray-800);
+      border-bottom: 1px solid var(--gray-800);
+      padding: 20px 24px;
+    }
+    .sp-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .sp-stat {
+      text-align: center;
+    }
+    .sp-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+    .sp-label {
+      font-size: 12px;
+      color: var(--gray-400);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .sp-divider {
+      width: 1px;
+      background: var(--gray-800);
+      align-self: stretch;
+    }
+
+    /* ─── FEATURES ─── */
+    .features {
+      max-width: 1280px;
+      margin: 72px auto;
+      padding: 0 24px;
+    }
+    .section-tag {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 48px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--gray-900);
+      border: 1px solid var(--gray-800);
+      border-radius: 14px;
+      padding: 28px 24px;
+      transition: border-color .2s, transform .2s;
+    }
+    .feature-card:hover {
+      border-color: rgba(227,28,35,.4);
+      transform: translateY(-3px);
+    }
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 14px;
+    }
+    .feature-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .feature-desc {
+      font-size: 14px;
+      color: var(--gray-400);
+      line-height: 1.6;
+    }
+
+    /* ─── DESIGNS ─── */
+    .designs {
+      max-width: 1280px;
+      margin: 0 auto 72px;
+      padding: 0 24px;
+    }
+    .designs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .design-card {
+      background: var(--gray-900);
+      border: 1px solid var(--gray-800);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .2s, transform .2s;
+    }
+    .design-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+    }
+    .design-preview {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+      position: relative;
+      overflow: hidden;
+    }
+    .design-preview::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(227,28,35,.1), transparent 60%);
+    }
+    .design-info {
+      padding: 14px 16px;
+    }
+    .design-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .design-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--red);
+    }
+    .design-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+    .design-badge.bestseller { background: rgba(245,166,35,.2); color: var(--gold); }
+    .design-badge.new-badge { background: rgba(227,28,35,.2); color: var(--red); }
+    .design-badge.limited { background: rgba(168,85,247,.2); color: #a855f7; }
+
+    /* ─── REVIEWS ─── */
+    .reviews {
+      background: var(--gray-900);
+      border-top: 1px solid var(--gray-800);
+      border-bottom: 1px solid var(--gray-800);
+      padding: 72px 24px;
+    }
+    .reviews-inner { max-width: 1280px; margin: 0 auto; }
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    .reviews-score {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .score-big {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 1;
+    }
+    .score-details .stars-icons { font-size: 20px; display: block; margin-bottom: 4px; }
+    .score-details .count { font-size: 14px; color: var(--gray-400); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .review-card {
+      background: var(--black);
+      border: 1px solid var(--gray-800);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .reviewer-name { font-size: 14px; font-weight: 700; }
+    .reviewer-meta { font-size: 12px; color: var(--gray-400); }
+    .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 10px; }
+    .review-text { font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+    .review-product {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--gray-800);
+      font-size: 12px;
+      color: var(--gray-600);
+    }
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* ─── FAQ ─── */
+    .faq {
+      max-width: 800px;
+      margin: 72px auto;
+      padding: 0 24px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--gray-800);
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--white);
+      text-align: left;
+      padding: 20px 0;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-q:hover { color: var(--red); }
+    .faq-q .chevron { font-size: 20px; color: var(--gray-400); transition: transform .3s; flex-shrink: 0; }
+    .faq-q.open .chevron { transform: rotate(180deg); }
+    .faq-a {
+      display: none;
+      padding: 0 0 20px;
+      font-size: 14px;
+      color: var(--gray-400);
+      line-height: 1.7;
+    }
+    .faq-a.open { display: block; }
+
+    /* ─── STICKY CTA ─── */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--gray-900);
+      border-top: 1px solid var(--gray-800);
+      padding: 14px 24px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 200;
+      box-shadow: 0 -8px 32px rgba(0,0,0,.4);
+    }
+    .sticky-cta.visible { display: flex; }
+    .sticky-product { display: flex; align-items: center; gap: 12px; }
+    .sticky-product-name { font-size: 14px; font-weight: 700; }
+    .sticky-product-price { font-size: 18px; font-weight: 900; color: var(--red); }
+    .sticky-btn {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 13px 28px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--gray-900);
+      border-top: 1px solid var(--gray-800);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .footer-trust {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .footer-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--gray-400);
+    }
+    .footer-trust-item .icon { font-size: 18px; }
+    .footer-note { font-size: 12px; color: var(--gray-600); }
+    .footer-links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a { font-size: 12px; color: var(--gray-600); text-decoration: none; }
+    .footer-links a:hover { color: var(--gray-400); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px 16px;
+        min-height: unset;
+      }
+      .hero-info { padding-left: 0; margin-top: 24px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .designs-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .reviews-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .sp-inner { gap: 24px; }
+      .sp-divider { display: none; }
+      .nav-trust { display: none; }
+    }
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .cta-group { flex-direction: column; }
+      .btn-secondary { padding: 14px; }
+      .sticky-cta .sticky-product { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  🚀 <strong>DOPRAVA ZADARMO</strong> od 49€ &nbsp;|&nbsp; <span>Doručenie do 2 pracovných dní</span> &nbsp;|&nbsp; <strong>Vrátenie tovaru 30 dní zadarmo</strong>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">MOTO<span>WEAR</span></a>
+  <div class="nav-right">
+    <div class="nav-trust">
+      <span>Prémiová kvalita</span>
+      <span>4.9/5 hodnotenie</span>
+      <span>2 000+ zákazníkov</span>
+    </div>
+    <button class="cart-btn">🛒 Košík</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="product">
+
+  <!-- Ľavá strana – média -->
+  <div class="hero-media">
+    <div class="product-gallery">
+      <div class="mock-img">
+        <div class="badge-new">Nový dizajn</div>
+        <div class="badge-sale">-25%</div>
+        <svg class="tshirt-svg" width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- T-shirt body -->
+          <path d="M80 60 L30 90 L55 120 L80 105 L80 230 L200 230 L200 105 L225 120 L250 90 L200 60 L175 45 Q140 55 105 45 Z" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+          <!-- Collar -->
+          <path d="M105 45 Q140 70 175 45" fill="none" stroke="#444" stroke-width="2"/>
+          <!-- Logo graphic on shirt -->
+          <text x="140" y="145" text-anchor="middle" fill="#e31c23" font-family="sans-serif" font-weight="900" font-size="28">MOTO</text>
+          <text x="140" y="173" text-anchor="middle" fill="#555" font-family="sans-serif" font-weight="700" font-size="13">RACING CO.</text>
+          <!-- Decorative speed lines -->
+          <line x1="95" y1="188" x2="185" y2="188" stroke="#333" stroke-width="1.5"/>
+          <circle cx="140" cy="200" r="4" fill="#e31c23"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="thumbs">
+      <div class="thumb active">👕</div>
+      <div class="thumb">🏍️</div>
+      <div class="thumb">🔴</div>
+      <div class="thumb">📦</div>
+    </div>
+  </div>
+
+  <!-- Pravá strana – info -->
+  <div class="hero-info">
+    <div class="category-tag">Auto & Moto Oblečenie</div>
+
+    <h1>Tričko <em>Racing Edition</em><br>pre Skutočných Jazdcov</h1>
+
+    <div class="stars">
+      <span class="stars-icons">★★★★★</span>
+      <span class="stars-count">4.9</span>
+      <span class="stars-reviews"><a href="#reviews">(312 hodnotení)</a></span>
+    </div>
+
+    <div class="price-row">
+      <span class="price-current">29,90 €</span>
+      <span class="price-original">39,90 €</span>
+      <span class="price-save">Ušetríš 10 €</span>
+    </div>
+    <p class="price-note">Vrátane DPH · Doprava od 49 € zadarmo</p>
+
+    <!-- TYP -->
+    <p class="picker-label">Typ oblečenia</p>
+    <div class="type-picker">
+      <button class="type-btn active" onclick="selectType(this, 'Tričko', '29,90 €')">👕 Tričko</button>
+      <button class="type-btn" onclick="selectType(this, 'Mikina', '49,90 €')">🧥 Mikina <span style="font-size:11px;color:#e31c23;margin-left:4px">+20€</span></button>
+    </div>
+
+    <!-- DIZAJN -->
+    <p class="picker-label">Dizajn — <span id="selected-design">Racing Edition</span></p>
+    <div class="design-picker">
+      <button class="design-btn active" onclick="selectDesign(this, 'Racing Edition')">🏁 Racing</button>
+      <button class="design-btn" onclick="selectDesign(this, 'V8 Classic')">🔧 V8 Classic</button>
+      <button class="design-btn" onclick="selectDesign(this, 'Enduro Beast')">🏍️ Enduro</button>
+      <button class="design-btn" onclick="selectDesign(this, 'JDM Style')">🇯🇵 JDM</button>
+      <button class="design-btn" onclick="selectDesign(this, 'Drift King')">💨 Drift</button>
+    </div>
+
+    <!-- FARBA -->
+    <p class="picker-label">Farba — <span id="selected-color">Čierna</span></p>
+    <div class="color-picker">
+      <div class="color-swatch active" title="Čierna" onclick="selectColor(this)"></div>
+      <div class="color-swatch" title="Tmavo šedá" onclick="selectColor(this)"></div>
+      <div class="color-swatch" title="Červená" onclick="selectColor(this)"></div>
+      <div class="color-swatch" title="Biela" onclick="selectColor(this)"></div>
+      <div class="color-swatch" title="Modrá" onclick="selectColor(this)"></div>
+    </div>
+
+    <!-- VEĽKOSŤ -->
+    <p class="picker-label">Veľkosť — <span id="selected-size">M</span> &nbsp;<a href="#faq" style="font-size:12px;color:#e31c23;font-weight:600">Tabuľka veľkostí →</a></p>
+    <div class="size-picker">
+      <button class="size-btn" onclick="selectSize(this)">XS</button>
+      <button class="size-btn" onclick="selectSize(this)">S</button>
+      <button class="size-btn active" onclick="selectSize(this)">M</button>
+      <button class="size-btn" onclick="selectSize(this)">L</button>
+      <button class="size-btn" onclick="selectSize(this)">XL</button>
+      <button class="size-btn" onclick="selectSize(this)">XXL</button>
+      <button class="size-btn out" onclick="selectSize(this)">3XL</button>
+    </div>
+
+    <!-- URGENCY -->
+    <div class="urgency-bar">
+      <div class="urgency-dot"></div>
+      <span>🔥 Iba <strong>7 kusov</strong> na sklade v tejto veľkosti — <strong>15 ľudí</strong> si práve prezerá tento produkt</span>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-group">
+      <button class="btn-primary" id="main-cta" onclick="addToCart()">
+        🛒 Pridať do košíka — <span id="cta-price">29,90 €</span>
+      </button>
+      <button class="btn-secondary" title="Pridať do zoznamu prianí">♡</button>
+    </div>
+
+    <!-- TRUST PILLS -->
+    <div class="trust-pills">
+      <div class="trust-pill"><span class="icon">🚚</span>Doprava od 49€ zadarmo</div>
+      <div class="trust-pill"><span class="icon">↩️</span>30 dní vrátenie</div>
+      <div class="trust-pill"><span class="icon">🔒</span>Bezpečná platba</div>
+      <div class="trust-pill"><span class="icon">🏭</span>Made in EU</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF BAR -->
+<div class="social-proof-bar">
+  <div class="sp-inner">
+    <div class="sp-stat">
+      <div class="sp-num">2 000+</div>
+      <div class="sp-label">Spokojných zákazníkov</div>
+    </div>
+    <div class="sp-divider"></div>
+    <div class="sp-stat">
+      <div class="sp-num">4.9★</div>
+      <div class="sp-label">Priemerné hodnotenie</div>
+    </div>
+    <div class="sp-divider"></div>
+    <div class="sp-stat">
+      <div class="sp-num">48h</div>
+      <div class="sp-label">Doručenie po SR/ČR</div>
+    </div>
+    <div class="sp-divider"></div>
+    <div class="sp-stat">
+      <div class="sp-num">100%</div>
+      <div class="sp-label">Bavlna prémiová</div>
+    </div>
+    <div class="sp-divider"></div>
+    <div class="sp-stat">
+      <div class="sp-num">30 dní</div>
+      <div class="sp-label">Vrátenie zadarmo</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <p class="section-tag">Prečo MOTOWEAR?</p>
+  <h2 class="section-title">Kvalita, Ktorú Pocítiš Na Koži</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🧵</div>
+      <div class="feature-title">220g/m² Prémiová Bavlna</div>
+      <div class="feature-desc">Ťažká gramáž, ktorá nepriepúšťa a nekrčí sa. Komfort pri jazde aj v garáži po celý deň.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <div class="feature-title">DTG Tlač — Farby Vydržia</div>
+      <div class="feature-desc">Digital-to-garment tlač odolná voči praniu. Bez praskania, bez lúpovania po 50+ praní.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📐</div>
+      <div class="feature-title">Strih Pre Aktívny Pohyb</div>
+      <div class="feature-desc">Anatómický strih nezviazuje ramená pri ovládaní motocykla ani volanta. Ideálne pod bundu.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <div class="feature-title">Vyrobené V Európe</div>
+      <div class="feature-desc">Produkcia v EU — spravodlivá mzda, bez detskej práce, certifikát GOTS. S čistým svedomím.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">♻️</div>
+      <div class="feature-title">Udržateľná Výroba</div>
+      <div class="feature-desc">Organická bavlna, šetrné farby, minimálny obalový materiál z recyklovaného papiera.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏁</div>
+      <div class="feature-title">Exkluzívne Dizajny</div>
+      <div class="feature-desc">Každý vzor kreslí skutočný jazdec. Nenájdeš ich inde — limitované edície, číslované série.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGNS -->
+<section class="designs">
+  <p class="section-tag">Kolekcia 2025</p>
+  <h2 class="section-title">Vyber Si Svoj Štýl</h2>
+  <div class="designs-grid">
+    <div class="design-card">
+      <div class="design-preview">🏁</div>
+      <div class="design-info">
+        <div class="design-badge bestseller">Bestseller</div>
+        <div class="design-name">Racing Edition</div>
+        <div class="design-price">od 29,90 €</div>
+      </div>
+    </div>
+    <div class="design-card">
+      <div class="design-preview">🔧</div>
+      <div class="design-info">
+        <div class="design-badge new-badge">Nové</div>
+        <div class="design-name">V8 Classic Garage</div>
+        <div class="design-price">od 29,90 €</div>
+      </div>
+    </div>
+    <div class="design-card">
+      <div class="design-preview">🏍️</div>
+      <div class="design-info">
+        <div class="design-badge bestseller">Bestseller</div>
+        <div class="design-name">Enduro Beast</div>
+        <div class="design-price">od 29,90 €</div>
+      </div>
+    </div>
+    <div class="design-card">
+      <div class="design-preview">🇯🇵</div>
+      <div class="design-info">
+        <div class="design-badge limited">Limitovaná</div>
+        <div class="design-name">JDM Legend</div>
+        <div class="design-price">od 29,90 €</div>
+      </div>
+    </div>
+    <div class="design-card">
+      <div class="design-preview">💨</div>
+      <div class="design-info">
+        <div class="design-badge new-badge">Nové</div>
+        <div class="design-name">Drift King</div>
+        <div class="design-price">od 29,90 €</div>
+      </div>
+    </div>
+    <div class="design-card">
+      <div class="design-preview">🏆</div>
+      <div class="design-info">
+        <div class="design-badge limited">Limitovaná</div>
+        <div class="design-name">Podium Edition</div>
+        <div class="design-price">od 34,90 €</div>
+      </div>
+    </div>
+    <div class="design-card">
+      <div class="design-preview">⚡</div>
+      <div class="design-info">
+        <div class="design-badge new-badge">Nové</div>
+        <div class="design-name">Electric Speed</div>
+        <div class="design-price">od 29,90 €</div>
+      </div>
+    </div>
+    <div class="design-card">
+      <div class="design-preview">🔥</div>
+      <div class="design-info">
+        <div class="design-badge bestseller">Bestseller</div>
+        <div class="design-name">Hell Rider</div>
+        <div class="design-price">od 29,90 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <p class="section-tag">Zákazníci Hovoria</p>
+    <div class="reviews-header">
+      <div>
+        <h2 class="section-title" style="text-align:left;margin-bottom:16px">312 Hodnotení Od Skutočných Jazdcov</h2>
+        <div class="reviews-score">
+          <div class="score-big">4.9</div>
+          <div class="score-details">
+            <span class="stars-icons">★★★★★</span>
+            <span class="count">z 5 — 97% by odporučilo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar">MK</div>
+          <div>
+            <div class="reviewer-name">Martin K.</div>
+            <div class="reviewer-meta">Verifikovaný zákazník · Bratislava</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Konečne tričko, ktoré skutočne sedí pod kusom. Strih perfektný, nepúta sa pri pohybe. Potlač vydržala 3 mesiace prania bez zmeny. Objednal som ďalšie 2 kusy.</p>
+        <div class="review-product">📦 Racing Edition · Čierna · L &nbsp; <span class="verified-badge">✓ Overená kúpa</span></div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#1a4fa0">PH</div>
+          <div>
+            <div class="reviewer-name">Petra H.</div>
+            <div class="reviewer-meta">Verifikovaná zákazníčka · Košice</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Kúpila som mikinu Enduro Beast pre priateľa. Bol nadšený — kvalita látky je iná liga ako bežné e-shopy. Doručenie prišlo za 1 deň, balenie super.</p>
+        <div class="review-product">📦 Enduro Beast Mikina · Tmavo šedá · XL &nbsp; <span class="verified-badge">✓ Overená kúpa</span></div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#a855f7">TO</div>
+          <div>
+            <div class="reviewer-name">Tomáš O.</div>
+            <div class="reviewer-meta">Verifikovaný zákazník · Žilina</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Objednal som V8 Classic — dizajn presne taký ako na fotkách, farby sýte. Gramáž tričká je fakt cítiť, nie to lacné mäkké čo sa krčí. Vrelo odporúčam.</p>
+        <div class="review-product">📦 V8 Classic · Červená · M &nbsp; <span class="verified-badge">✓ Overená kúpa</span></div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#22c55e">JN</div>
+          <div>
+            <div class="reviewer-name">Jakub N.</div>
+            <div class="reviewer-meta">Verifikovaný zákazník · Praha</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">3. objednávka a stále top. Zákaznícky servis riešil výmenu veľkosti bez problémov. Toto je môj go-to shop na auto oblečenie, inakade nechodím.</p>
+        <div class="review-product">📦 JDM Legend · Čierna · S &nbsp; <span class="verified-badge">✓ Overená kúpa</span></div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#f59e0b">LF</div>
+          <div>
+            <div class="reviewer-name">Lucia F.</div>
+            <div class="reviewer-meta">Verifikovaná zákazníčka · Banská Bystrica</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Kúpila som ako darček. Kamarát jazdí na Endurom a bol totálne prekvapený kvalitou. Hovorí, že mu tričko sedí lepšie ako drahé značkové kúsky.</p>
+        <div class="review-product">📦 Enduro Beast · Biela · M &nbsp; <span class="verified-badge">✓ Overená kúpa</span></div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#e31c23">RS</div>
+          <div>
+            <div class="reviewer-name">Radovan S.</div>
+            <div class="reviewer-meta">Verifikovaný zákazník · Trenčín</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Drifter od srdca — Drift King dizajn je presne to čo som hľadal. Strih slim fit, ale nie tesný. Objednávam ďalší na zimu, beriem mikinu.</p>
+        <div class="review-product">📦 Drift King · Čierna · L &nbsp; <span class="verified-badge">✓ Overená kúpa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <p class="section-tag" style="text-align:center">Časté Otázky</p>
+  <h2 class="section-title">Máš Otázky? My Máme Odpovede.</h2>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      Aký je strih — slim, regular alebo oversize?
+      <span class="chevron">⌄</span>
+    </button>
+    <div class="faq-a">Trička máme v regular fit — nie tesné, nie voľné. Ak nosíš pod motoristickú bundu, odporúčame brať veľkosť bežnú. Mikiny sú mierne oversized pre pohodlnejší pohyb. Detailná tabuľka rozmerov v cm je v každom výrobku.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      Ako dlho vydržia farby na potlači?
+      <span class="chevron">⌄</span>
+    </button>
+    <div class="faq-a">Používame DTG (Digital-to-Garment) tlač s pigmentovými farbami. Pri praní naruby na 30°C vydržia farby minimálne 50 praní bez viditeľného zblednutia. Vyhýbaj sa bielidlám a sušičke na vyšší výkon.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      Kedy mi príde objednávka?
+      <span class="chevron">⌄</span>
+    </button>
+    <div class="faq-a">Objednávky zadané do 14:00 expedujeme v ten istý pracovný deň. Doručenie na Slovensko a do Česka trvá 1–2 pracovné dni kuriérom GLS alebo DPD. Sledovanie zásielky dostaneš emailom automaticky.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      Môžem vrátiť tovar, ak mi nevyhovuje veľkosť?
+      <span class="chevron">⌄</span>
+    </button>
+    <div class="faq-a">Áno — máš 30 dní na vrátenie bez udania dôvodu. Vrátenie aj výmena veľkosti je zadarmo (my platíme poštovné). Stačí vyplniť online formulár a pošli nám tovar späť v pôvodnom stave.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      Je možné objednať vlastný dizajn alebo logo motoklub?
+      <span class="chevron">⌄</span>
+    </button>
+    <div class="faq-a">Áno, robíme custom objednávky pre motokluby a pretekárske tímy od 20 kusov. Napíšte nám na email s logom a my pripravíme mockup zadarmo. Ceny na custom zákazky sú dohodou.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">
+      Aký materiál používate?
+      <span class="chevron">⌄</span>
+    </button>
+    <div class="faq-a">Trička: 100% organická bavlna 220g/m², certifikát GOTS. Mikiny: 80% bavlna + 20% polyester, 320g/m², s fleecovým vnútrom. Všetky materiály sú certifikované Oeko-Tex Standard 100 — bezpečné aj pre deti.</div>
+  </div>
+</section>
+
+<!-- SECOND CTA BLOCK -->
+<section style="max-width:800px;margin:0 auto 72px;padding:0 24px;text-align:center">
+  <div style="background:linear-gradient(135deg,#1a0a0a,#2a0808);border:1px solid rgba(227,28,35,.3);border-radius:20px;padding:48px 32px">
+    <div style="font-size:48px;margin-bottom:16px">🏁</div>
+    <h2 style="font-size:clamp(24px,4vw,36px);font-weight:900;margin-bottom:12px;letter-spacing:-0.5px">Objednaj Dnes. Jazdi Štýlovo Zajtra.</h2>
+    <p style="color:var(--gray-400);font-size:16px;margin-bottom:28px;max-width:480px;margin-inline:auto">Doprava zadarmo od 49 €. Doručenie do 2 dní. Vrátenie do 30 dní zadarmo.</p>
+    <button class="btn-primary" style="display:inline-flex;max-width:320px;width:100%" onclick="scrollToProduct()">
+      🛒 Vybrať Produkt — od 29,90 €
+    </button>
+    <div style="margin-top:16px;font-size:13px;color:var(--gray-600)">Bezpečná platba · Vízou, MasterCard, PayPal, Dobierka</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-trust">
+    <div class="footer-trust-item"><span class="icon">🔒</span>SSL Šifrovaná platba</div>
+    <div class="footer-trust-item"><span class="icon">🚚</span>Doprava od 49€ zadarmo</div>
+    <div class="footer-trust-item"><span class="icon">↩️</span>30-dňové vrátenie</div>
+    <div class="footer-trust-item"><span class="icon">🏭</span>Made in EU</div>
+    <div class="footer-trust-item"><span class="icon">💳</span>Visa · MasterCard · PayPal · Dobierka</div>
+  </div>
+  <p class="footer-note">© 2025 MOTOWEAR s.r.o. · Všetky práva vyhradené · IČO: 12345678</p>
+  <div class="footer-links">
+    <a href="#">Obchodné podmienky</a>
+    <a href="#">Ochrana osobných údajov</a>
+    <a href="#">Reklamácia</a>
+    <a href="#">Kontakt</a>
+    <a href="#">O nás</a>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-product">
+    <div style="font-size:28px">👕</div>
+    <div>
+      <div class="sticky-product-name">Racing Edition Tričko</div>
+      <div style="font-size:12px;color:var(--gray-400)">Čierna · M · Iba 7 ks skladom</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div>
+      <div class="sticky-product-price" id="sticky-price">29,90 €</div>
+      <div style="font-size:11px;color:var(--gray-400);text-decoration:line-through">39,90 €</div>
+    </div>
+    <button class="sticky-btn" onclick="addToCart()">Pridať do košíka →</button>
+  </div>
+</div>
+
+<script>
+  // Variant selectors
+  function selectType(btn, name, price) {
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('cta-price').textContent = price;
+    document.getElementById('sticky-price').textContent = price;
+  }
+
+  function selectDesign(btn, name) {
+    document.querySelectorAll('.design-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('selected-design').textContent = name;
+  }
+
+  function selectColor(swatch) {
+    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    swatch.classList.add('active');
+    document.getElementById('selected-color').textContent = swatch.title;
+  }
+
+  function selectSize(btn) {
+    document.querySelectorAll('.size-btn:not(.out)').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('selected-size').textContent = btn.textContent.trim();
+  }
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  // Sticky CTA on scroll
+  const heroCTA = document.getElementById('main-cta');
+  const stickyCta = document.getElementById('stickyCta');
+  const observer = new IntersectionObserver(entries => {
+    stickyCta.classList.toggle('visible', !entries[0].isIntersecting);
+  }, { threshold: 0.1 });
+  observer.observe(heroCTA);
+
+  // Add to cart feedback
+  function addToCart() {
+    const btn = document.getElementById('main-cta');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ Pridané do košíka!';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = '';
+    }, 2000);
+  }
+
+  function scrollToProduct() {
+    document.getElementById('product').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Countdown timer for urgency (resets daily)
+  function updateCountdown() {
+    const now = new Date();
+    const end = new Date(now);
+    end.setHours(23, 59, 59, 0);
+    const diff = end - now;
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const el = document.getElementById('countdown');
+    if (el) el.textContent = `${h}h ${m}m ${s}s`;
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+
+</body>
+</html>
